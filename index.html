@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);fo
  <h2>Plans</h2>
  <div class="grid plans" id="plans"></div>
  <p class="note">Cancel any time. Founding customers keep their price for 12 months. The first month is fully refundable if the brief isn't useful.</p>
- <p class="note">How to start: pick a plan and send us your website and competitors. We reply within one business day with a secure PayPal invoice (pay by card or PayPal, no PayPal account needed). Your first brief arrives within 2 business days of payment, and renewals are invoiced monthly.</p>
+ <p class="note">How to start: subscribe with PayPal or a card, then tell us your website and competitors. Your first brief arrives within 2 business days. Cancel any time from your PayPal account or by emailing us. Prefer an invoice? Use the email link under any plan.</p>
 </div></section>
 
 <div class="band" id="sample"><div class="w">
@@ -117,7 +117,15 @@ const plans=[
  ["Watch",b?129:99,["Up to 5 competitors","Weekly brief","Sources, timestamps and confidence on every item"],"watch"],
  ["Brief",b?249:199,["Up to 10 competitors","Weekly brief plus same-day urgent alerts","Recommended responses for each move","Ad library and review trend tracking"],"brief"],
  ["Analyst",299,["Up to 20 competitors","Everything in Brief","Monthly positioning memo","Battlecard updates for your sales team"],"analyst"]];
-document.getElementById('plans').innerHTML=plans.map(([n,p,f,id],i)=>`<div class="p${i==1?' hi':''}"><b>${n}</b><span class="big">$${p}</span><span class="note">per month</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${i==1?'':' o'}" href="${checkout(n,p)}" data-plan="${id}">Start ${n} at $${p}/mo</a><a class="note" style="display:block;margin-top:8px" href="#sample">or get a free sample first</a></div>`).join('');
+const planIds={watch:b?"P-7FY41859AP928830FNMTN6JQ":"P-11Y8792786538301ANMTN6JI",brief:b?"P-141807553P200690KNMTN6JY":"P-2V965207SU0607705NMTN6JQ",analyst:"P-09062332B1719634YNMTN6JQ"};
+document.getElementById('plans').innerHTML=plans.map(([n,p,f,id],i)=>`<div class="p${i==1?' hi':''}"><b>${n}</b><span class="big">$${p}</span><span class="note">per month</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pp" id="pp-${id}" style="min-height:45px;margin-top:6px"></div><a class="note" style="display:block;margin-top:8px" href="${checkout(n,p)}">Prefer an invoice? Email us</a><a class="note" style="display:block;margin-top:4px" href="#sample">or get a free sample first</a></div>`).join('');
+// PayPal subscription buttons (card or PayPal). Client ID is public by design.
+const sdk=document.createElement('script');
+sdk.src="https://www.paypal.com/sdk/js?client-id=BAA9h_eb8HWua-iQQOHeMOTKc5Q9unK_irgybx8VsH7QWNAcTGrbTmUCZbkoysbcdm4V60loF41TMEpjPY&vault=true&intent=subscription&currency=USD";
+sdk.onload=()=>plans.forEach(([n,p,f,id])=>paypal.Buttons({style:{shape:'rect',label:'subscribe',height:40},
+ createSubscription:(d,a)=>a.subscription.create({plan_id:planIds[id]}),
+ onApprove:d=>{location.href='thanks.html?plan='+encodeURIComponent(n)+'&sub='+encodeURIComponent(d.subscriptionID)}}).render('#pp-'+id));
+document.head.appendChild(sdk);
 }
 </script>
 </body>

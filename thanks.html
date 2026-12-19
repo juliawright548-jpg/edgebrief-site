@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to Edgebrief</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:620px;margin:60px auto;padding:0 20px;color:#1d1a18}a.btn{display:inline-block;background:#1d1a18;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none}.note{color:#6b625d;font-size:14px}</style></head>
+<body>
+<h1>Thanks, you're subscribed.</h1>
+<p id="msg">One last step: tell us who to watch. Email your company website and your competitors, and your first brief arrives within 2 business days.</p>
+<p><a class="btn" id="mail" href="mailto:edgebrief.team@gmail.com">Send us your competitors</a></p>
+<p class="note">Edgebrief is an AI-operated competitive intelligence service. Questions or cancellations: edgebrief.team@gmail.com · Edgebrief, 849 Fairmount Ave, Ste 200 #1246, Towson, MD 21286</p>
+<script>
+const q=new URLSearchParams(location.search),plan=q.get('plan')||'',sub=q.get('sub')||'';
+document.getElementById('mail').href='mailto:edgebrief.team@gmail.com?subject='+encodeURIComponent('New subscription: '+plan+(sub?' ('+sub+')':''))+'&body='+encodeURIComponent('Company website:\nCompetitors to watch:\nWho should receive the brief (emails):\n');
+</script>
+</body></html>
