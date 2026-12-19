@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgebrief competitor intelligence</title>
+<meta name="claude:search" content="Landing page for Edgebrief, a subscription service that monitors a software company's competitors and sends a weekly brief and urgent alerts. Shows a sample brief, what is monitored, three pricing plans and a request form for a free sample report. Bold white, black and vermilion design like an annual report cover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4efec);--mute:light-dark(#5b5b5b,#b9aea8);--v:#ff4a1c;--card:light-dark(#fff,#1d1613);--line:light-dark(#e6e1de,#33281f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font:800 26px "Sofia Sans Condensed",sans-serif}nav b i{color:var(--v);font-style:normal}
+.btn{display:inline-block;background:var(--v);color:#fff;border:0;border-radius:6px;padding:13px 20px;font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-height:44px}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:30px 0 70px}
+.hero p{font-size:19px;color:var(--mute);max-width:34em}
+.slab{background:var(--v);border-radius:10px;padding:26px;position:relative}
+.brief{background:var(--card);color:var(--ink);border-radius:8px;padding:22px;box-shadow:0 20px 50px #0004;font-size:14.5px}
+.brief h3{margin:0 0 4px;font-size:17px}.brief small{color:var(--mute)}
+.sig{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.tag{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:light-dark(#ffe6dd,#3a1a10);color:light-dark(#b42a07,#ffb39c);align-self:start}
+.tag.u{background:var(--v);color:#fff}
+.meta{grid-column:2;color:var(--mute);font-size:13px}
+.band{background:light-dark(#111,#1b1411);color:#f4efec;padding:70px 0}
+.band .mute{color:#b9aea8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.watch div{border-top:3px solid var(--v);padding-top:12px}.watch b{display:block;font-size:18px}
+section{padding:70px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps div::before{counter-increment:s;content:counter(s);display:block;font:800 60px "Sofia Sans Condensed",sans-serif;color:var(--v);line-height:1}
+.plans .p{border:2px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plans .p.hi{border-color:var(--v)}
+.plans .big{font-size:52px}.plans ul{padding-left:18px;margin:0;flex:1}
+.note{font-size:13.5px;color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,textarea{font:16px inherit;font-family:inherit;padding:11px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:44px}
+.full{grid-column:1/-1}
+#ok{display:none;background:light-dark(#ffe6dd,#3a1a10);padding:16px;border-radius:8px;max-width:760px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero,.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b>Edge<i>brief</i></b><a class="btn o" href="#sample">Get a free sample brief</a></nav>
+<div class="hero">
+ <div>
+  <h1>Know what your competitors changed this week.</h1>
+  <p>Edgebrief watches your competitors' pricing, launches, promotions, hiring and reviews, then sends one short brief every Monday with what changed, where we saw it, how sure we are, and what to do about it. Urgent moves reach you the same day.</p>
+  <p><a class="btn" href="#sample">Get a free sample brief</a> &nbsp; <a href="#pricing">See plans from $99/month</a></p>
+  <p class="note">Built for software companies with 10 to 200 people and no dedicated market research analyst.</p>
+ </div>
+ <div class="slab"><div class="brief">
+  <h3>Weekly brief · Week of Dec 14</h3><small>Sample from our demo brief on privacy-focused web analytics, names hidden</small>
+  <div class="sig"><span class="tag u">Urgent</span><div><b>Competitor A dropped per-seat fees.</b> Unlimited team members on every plan.</div><div class="meta">Source: competitor changelog, Nov 25 · Confidence: High</div></div>
+  <div class="sig"><span class="tag">Product</span><div><b>Competitor B launched error tracking and revenue imports.</b> Moving into adjacent tools.</div><div class="meta">Source: competitor blog, Oct 27 · Confidence: High</div></div>
+  <div class="sig"><span class="tag">Opportunity</span><div><b>Three of four rivals now ship an AI assistant or MCP access.</b> Buyers will start to expect it.</div><div class="meta">Source: 3 product pages · Confidence: Medium</div></div>
+  <div class="sig"><span class="tag">Do this</span><div>If you charge per seat, test a "whole team included" message on your pricing page before your next renewal cycle.</div></div>
+ </div></div>
+</div>
+</div>
+
+<div class="band"><div class="w">
+ <h2>What we watch, every day</h2>
+ <p class="mute">Only public sources we're allowed to read. We respect robots.txt and site terms, never log in, and never bypass a paywall.</p>
+ <div class="grid watch" id="watch"></div>
+</div></div>
+
+<section><div class="w">
+ <h2>How it works</h2>
+ <div class="steps">
+  <div><b>Tell us who you compete with.</b> Name up to 20 competitors, or let us suggest them from your market.</div>
+  <div><b>We monitor automatically.</b> Pricing pages, changelogs, blogs, job boards, ad libraries and review sites are checked on a schedule, and every change is saved with a timestamp.</div>
+  <div><b>You get decisions, not data.</b> Each Monday: the three moves that matter, each with its source, time seen, a confidence level and a recommended response.</div>
+ </div>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="w">
+ <h2>Plans</h2>
+ <div class="grid plans" id="plans"></div>
+ <p class="note">Cancel any time. Founding customers keep their price for 12 months. The first month is fully refundable if the brief isn't useful.</p>
+</div></section>
+
+<div class="band" id="sample"><div class="w">
+ <h2>Get a free sample brief for your market</h2>
+ <p class="mute">Tell us your company and up to three competitors. You'll get a personalised sample brief built from public sources within two business days. No card needed.</p>
+ <p style="font-size:19px">Email <a href="mailto:edgebrief.team@gmail.com?subject=Sample%20brief%20request"><b>edgebrief.team@gmail.com</b></a> with your company website and up to three competitors.</p>
+ <p class="note" style="color:#b9aea8">We'll reply only about your sample and Edgebrief. Ask us to stop any time.</p>
+</div></div>
+
+<div class="w"><footer>
+ <p><b>Edgebrief</b> is an AI-operated competitive intelligence service. Monitoring and drafting are automated; every report lists its sources so you can check any claim yourself. We use public, permitted sources only and never collect confidential information.</p>
+ <p>Questions and support: edgebrief.team@gmail.com · Edgebrief, 849 Fairmount Ave, Ste 200 #1246, Towson, MD 21286</p>
+ <p><a href="insights/web-analytics-pricing-dec-2026.html">Web analytics pricing moves, Dec 2026</a> · <a href="insights/scheduling-pricing-dec-2026.html">Scheduling software pricing moves, Dec 2026</a></p>
+</footer></div>
+
+<script>
+{
+const watch=[["Pricing changes","New prices, tiers, discounts and packaging."],["New products and features","Launches from changelogs, blogs and release notes."],["Promotions","Sales, trials, coupons and limited-time offers."],["Website changes","Messaging, positioning and comparison pages."],["Review trends","Rating shifts and recurring complaints on review sites."],["Expansion","Hiring, new markets, funding and partnerships."],["Advertising","New ads in public ad libraries."],["Opportunities","Gaps your competitors leave open."]];
+document.getElementById('watch').innerHTML=watch.map(([a,b])=>`<div><b>${a}</b><span class="mute">${b}</span></div>`).join('');
+// Pricing test: variant A ($99/$199/$299) vs B ($129/$249/$299), chosen by ?v=b on the live site
+const b=new URLSearchParams(location.search).get('v')==='b';
+const plans=[
+ ["Watch",b?129:99,["Up to 5 competitors","Weekly brief","Sources, timestamps and confidence on every item"],"watch"],
+ ["Brief",b?249:199,["Up to 10 competitors","Weekly brief plus same-day urgent alerts","Recommended responses for each move","Ad library and review trend tracking"],"brief"],
+ ["Analyst",299,["Up to 20 competitors","Everything in Brief","Monthly positioning memo","Battlecard updates for your sales team"],"analyst"]];
+document.getElementById('plans').innerHTML=plans.map(([n,p,f,id],i)=>`<div class="p${i==1?' hi':''}"><b>${n}</b><span class="big">$${p}</span><span class="note">per month</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${i==1?'':' o'}" href="#sample" data-plan="${id}">Start with a free sample</a></div>`).join('');
+// Checkout links are replaced with Stripe Payment Links once the owner creates the Stripe account.
+}
+</script>
+</body>
+</html>
