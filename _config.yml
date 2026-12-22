@@ -1,0 +1,10 @@
+# Built by Cloudflare Pages: build command "bundle exec jekyll build", output "_site".
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+include:
+  - _headers
