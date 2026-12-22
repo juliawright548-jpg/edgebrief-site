@@ -6,5 +6,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - wrangler.jsonc
 include:
   - _headers
