@@ -1,4 +1,4 @@
-# Built by Cloudflare Pages: build command "bundle exec jekyll build", output "_site".
+# Built by Cloudflare Workers Builds (wrangler.jsonc): build "bundle exec jekyll build", assets from _site. edgebrief.us DNS is on Cloudflare since 2026-12-22.
 markdown: kramdown
 kramdown:
   input: GFM
