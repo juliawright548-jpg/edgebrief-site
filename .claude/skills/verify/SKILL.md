@@ -23,3 +23,4 @@ Report what you ran, what it showed and what you did not check. If a check fails
 - Any `.md` file added here is published to the public website unless `_config.yml` excludes it. This repository is public too. Internal notes belong in the private `edgebrief` repository.
 - Each page's Content-Security-Policy blocks inline scripts and unlisted hosts. Put scripts in files.
 - The site has no online checkout. If plans or prices change on purpose, update the expected values in `check.js` in the same change.
+- The Cloudflare "Workers Builds" check has failed on every pull request seen so far (#9 to #12) while `main` deploys fine. The cause is not known, and its log is only in Cloudflare. Don't rely on it either way: use steps 1 and 2 before the merge and step 6 after.
