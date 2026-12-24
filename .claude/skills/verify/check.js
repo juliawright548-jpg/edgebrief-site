@@ -73,7 +73,7 @@ function serve(root) {
   }
 
   // Hostile text in the address bar must stay text.
-  const { page } = await open('/thanks?plan=%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E&sub=%0Abcc:x@example.com');
+  const { page } = await open('/thanks?plan=%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E%26bcc=x@example.com&sub=%0Abcc:x@example.com%26bcc=x@example.com');
   expect(await page.$$eval('img', i => i.length) === 0, '/thanks: injected markup was rendered');
   const mail = await page.getAttribute('#mail', 'href');
   expect(!/[\r\n]/.test(mail) && !/[?&]bcc=/i.test(mail), '/thanks: a link can add email headers');
