@@ -71,6 +71,8 @@ function serve(root) {
       `/${query}: plan buttons don't email the plan and price`);
     expect(links.every(l => l.includes('[b]') === (want === B)), `/${query}: plan emails carry the wrong price-test mark`);
     expect(await page.$$eval('#from', els => els.map(e => e.textContent).join()) === want[0], `/${query}: the "plans from" price doesn't match the plans`);
+    const offer = await page.$$eval('#offer', els => els.map(e => e.innerText).join());
+    expect(/\$39 a month for our first five customers/.test(offer) && offer.includes('12 months'), `/${query}: the $39 founding offer is missing`);
     await page.close();
   }
 
