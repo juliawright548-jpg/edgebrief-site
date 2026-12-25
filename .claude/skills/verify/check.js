@@ -69,8 +69,17 @@ function serve(root) {
     const links = await page.$$eval('#plans a.btn', as => as.map(a => decodeURIComponent(a.href)));
     expect(links.length === 3 && links.every((l, i) => l.startsWith('mailto:edgebrief.team@gmail.com') && l.includes(want[i] + '/mo')),
       `/${query}: plan buttons don't email the plan and price`);
+    expect(links.every(l => l.includes('[b]') === (want === B)), `/${query}: plan emails carry the wrong price-test mark`);
+    expect(await page.$$eval('#from', els => els.map(e => e.textContent).join()) === want[0], `/${query}: the "plans from" price doesn't match the plans`);
     await page.close();
   }
+
+  // Readers that don't run scripts must still see the plans and what we watch.
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(base + '/');
+  expect((await plain.$$eval('#plans .big', els => els.map(e => e.textContent))).join() === A.join(), '/: plan prices missing without scripts');
+  expect(await plain.$$eval('#watch > div', els => els.length) === 8, '/: "What we watch" list missing without scripts');
+  await plain.close();
 
   // Hostile text in the address bar must stay text.
   const { page } = await open('/thanks?plan=%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E%26bcc=x@example.com&sub=%0Abcc:x@example.com%26bcc=x@example.com');
