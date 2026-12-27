@@ -18,7 +18,7 @@ a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 nav b{font:800 26px "Sofia Sans Condensed",sans-serif}nav b i{color:var(--v);font-style:normal}
-.btn{display:inline-block;background:var(--v);color:#fff;border:0;border-radius:6px;padding:13px 20px;font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-height:44px}
+.btn{display:inline-block;background:var(--v);color:#111;border:0;border-radius:6px;padding:13px 20px;font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-height:44px}
 .btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:30px 0 70px}
@@ -28,7 +28,7 @@ nav b{font:800 26px "Sofia Sans Condensed",sans-serif}nav b i{color:var(--v);fon
 .brief h3{margin:0 0 4px;font-size:17px}.brief small{color:var(--mute)}
 .sig{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
 .tag{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:light-dark(#ffe6dd,#3a1a10);color:light-dark(#b42a07,#ffb39c);align-self:start}
-.tag.u{background:var(--v);color:#fff}
+.tag.u{background:var(--v);color:#111}
 .meta{grid-column:2;color:var(--mute);font-size:13px}
 .band{background:light-dark(#111,#1b1411);color:#f4efec;padding:70px 0}
 .band .mute{color:#b9aea8}
@@ -59,15 +59,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);fo
  <div>
   <h1>Know what to do about your rivals every Monday.</h1>
   <p>Edgebrief watches your competitors' pricing, launches, promotions, hiring and reviews, then sends one short brief every Monday with what changed, where we saw it, how sure we are, and what to do about it. Urgent moves reach you the same day.</p>
-  <p><a class="btn" href="#sample">Get a free sample brief</a> &nbsp; <a href="#pricing">See plans from <span id="from">$99</span>/month</a></p>
+  <p><a class="btn" id="ask" href="mailto:edgebrief.team@gmail.com?subject=Free%20sample%20brief&amp;body=Please%20send%20me%20a%20free%20sample%20brief.%0A%0ACompany%20website%3A%0AUp%20to%20three%20competitors%20(or%20leave%20blank%20and%20we'll%20suggest%20some)%3A%0A">Email us for a free sample</a></p>
+  <p><a href="#offer">$39 a month for our first five customers</a></p>
   <p class="note">Built for software companies with 10 to 200 people and no dedicated market research analyst.</p>
  </div>
  <div class="slab"><div class="brief">
-  <h3>Weekly brief · Week of Dec 14</h3><small>Sample from our demo brief on privacy-focused web analytics, names hidden</small>
-  <div class="sig"><span class="tag u">Urgent</span><div><b>Competitor A dropped per-seat fees.</b> Unlimited team members on every plan.</div><div class="meta">Source: competitor changelog, Nov 25 · Confidence: High</div></div>
-  <div class="sig"><span class="tag">Product</span><div><b>Competitor B launched error tracking and revenue imports.</b> Moving into adjacent tools.</div><div class="meta">Source: competitor blog, Oct 27 · Confidence: High</div></div>
-  <div class="sig"><span class="tag">Opportunity</span><div><b>Three of four rivals now ship an AI assistant or MCP access.</b> Buyers will start to expect it.</div><div class="meta">Source: 3 product pages · Confidence: Medium</div></div>
+  <h3>What changed in web analytics</h3><small>From our December 2026 report. Real companies, public sources.</small>
+  <div class="sig"><span class="tag u">Pricing</span><div><b>Fathom added teams with no seat fees.</b> Unlimited team members on every plan.</div><div class="meta">Source: <a href="https://usefathom.com/changelog">Fathom changelog</a>, Nov 25 · Confidence: High</div></div>
+  <div class="sig"><span class="tag">Product</span><div><b>Umami launched an AI traffic report.</b> It shows visits from tools such as ChatGPT and Claude.</div><div class="meta">Source: <a href="https://umami.is/blog">Umami blog</a>, Dec 18 · Confidence: High</div></div>
+  <div class="sig"><span class="tag">Opportunity</span><div><b>Three of the four vendors we track now ship an AI assistant or MCP access.</b> Buyers will start to expect it.</div><div class="meta">Source: 3 product pages · Confidence: Medium</div></div>
   <div class="sig"><span class="tag">Do this</span><div>If you charge per seat, test a "whole team included" message on your pricing page before your next renewal cycle.</div></div>
+  <div class="sig"><a style="grid-column:1/-1" href="insights/web-analytics-pricing-dec-2026.html"><b>Read the full report</b></a></div>
  </div></div>
 </div>
 </div>
