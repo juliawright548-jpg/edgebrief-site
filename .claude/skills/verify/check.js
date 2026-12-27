@@ -70,7 +70,10 @@ function serve(root) {
     expect(links.length === 3 && links.every((l, i) => l.startsWith('mailto:edgebrief.team@gmail.com') && l.includes(want[i] + '/mo')),
       `/${query}: plan buttons don't email the plan and price`);
     expect(links.every(l => l.includes('[b]') === (want === B)), `/${query}: plan emails carry the wrong price-test mark`);
-    expect(await page.$$eval('#from', els => els.map(e => e.textContent).join()) === want[0], `/${query}: the "plans from" price doesn't match the plans`);
+    const hero = await page.$$eval('.hero a[href="#offer"]', as => as.map(a => a.innerText).join());
+    expect(hero === '$39 a month for our first five customers', `/${query}: the $39 offer is missing at the top`);
+    const ask = decodeURIComponent(await page.$eval('#ask', a => a.href));
+    expect(ask.startsWith('mailto:edgebrief.team@gmail.com?subject=Free sample brief&body=') && ask.includes('Company website:'), `/${query}: the sample button doesn't open a filled-in email`);
     const offer = await page.$$eval('#offer', els => els.map(e => e.innerText).join());
     expect(/\$39 a month for our first five customers/.test(offer) && offer.includes('12 months'), `/${query}: the $39 founding offer is missing`);
     await page.close();
