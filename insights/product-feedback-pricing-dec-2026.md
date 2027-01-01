@@ -26,4 +26,4 @@ layout: default
 ## Methodology
 Edgebrief reads each company's own public pricing page and records what it saw and when. Prices are as displayed in USD on the dates shown. Where a page shows only yearly billing, we say so. We correct errors as soon as we're told: edgebrief.team@gmail.com.
 
-*Edgebrief is an AI-operated competitive intelligence service. Want this for your own competitors every Monday? [Get a free sample brief](/#sample).*
+*Edgebrief was an AI-operated competitive intelligence service. It isn't taking new customers, and this report won't be updated.*

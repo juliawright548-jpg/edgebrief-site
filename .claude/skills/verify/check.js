@@ -43,7 +43,7 @@ function serve(root) {
     return { page, status: res.status() };
   }
 
-  // Every page reachable from the start pages: loads, fits a phone, carries the address, has no checkout.
+  // Every page reachable from the start pages: loads, fits a phone, carries the address, has no checkout or sample offer.
   while (queue.length) {
     const url = queue.shift();
     if (seen.has(url)) continue;
@@ -53,6 +53,7 @@ function serve(root) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${url}: scrolls sideways at 390px`);
     expect((await page.innerText('body')).includes(ADDRESS), `${url}: postal address missing`);
     expect(!/paypal\.com/i.test(await page.content()), `${url}: PayPal is back on the page (checkout is off)`);
+    expect(!/sample brief/i.test(await page.innerText('body')) || url === '/', `${url}: still offers a sample brief`);
     for (const href of await page.$$eval('a[href]', as => as.map(a => a.href))) {
       const u = new URL(href);
       if (u.origin === new URL(base).origin) queue.push(u.pathname.replace(/\.html$/, ''));
@@ -60,42 +61,26 @@ function serve(root) {
     await page.close();
   }
 
-  // Both price-test variants, and values that aren't a variant.
-  const A = ['$99', '$199', '$299'], B = ['$129', '$249', '$299'];
-  for (const [query, want] of [['', A], ['?v=b', B], ['?v=B', A], ['?v=%3Cscript%3Ealert(1)%3C/script%3E', A]]) {
+  // Edgebrief stopped on 2027-01-01: the home page says so, and nothing is offered, whatever the address says.
+  for (const query of ['', '?v=b', '?v=%3Cscript%3Ealert(1)%3C/script%3E']) {
     const { page } = await open('/' + query);
-    const got = await page.$$eval('#plans .big', els => els.map(e => e.textContent));
-    expect(got.join() === want.join(), `/${query}: prices ${got} instead of ${want}`);
-    const links = await page.$$eval('#plans a.btn', as => as.map(a => decodeURIComponent(a.href)));
-    expect(links.length === 3 && links.every((l, i) => l.startsWith('mailto:edgebrief.team@gmail.com') && l.includes(want[i] + '/mo')),
-      `/${query}: plan buttons don't email the plan and price`);
-    expect(links.every(l => l.includes('[b]') === (want === B)), `/${query}: plan emails carry the wrong price-test mark`);
-    const hero = await page.$$eval('.hero a[href="#offer"]', as => as.map(a => a.innerText).join());
-    expect(hero === '$39 a month for our first five customers', `/${query}: the $39 offer is missing at the top`);
-    const ask = decodeURIComponent(await page.$eval('#ask', a => a.href));
-    expect(ask.startsWith('mailto:edgebrief.team@gmail.com?subject=Free sample brief&body=') && ask.includes('Company website:'), `/${query}: the sample button doesn't open a filled-in email`);
-    const offer = await page.$$eval('#offer', els => els.map(e => e.innerText).join());
-    expect(/\$39 a month for our first five customers/.test(offer) && offer.includes('12 months'), `/${query}: the $39 founding offer is missing`);
+    const text = await page.innerText('body');
+    expect(text.includes("isn't taking new customers"), `/${query}: the closed notice is missing`);
+    expect(!/a month|per month|\/mo\b|email us to start|claim it/i.test(text), `/${query}: a plan or price is still offered`);
+    expect(await page.$$eval('#plans, #offer, #sample', els => els.length) === 0, `/${query}: a plans, offer or sample section is still there`);
+    expect(await page.$$eval('#reports a', as => as.length) === 5, `/${query}: the five reports aren't linked`);
     await page.close();
   }
 
-  // Readers that don't run scripts must still see the plans and what we watch.
-  const plain = await browser.newPage({ javaScriptEnabled: false });
-  await plain.goto(base + '/');
-  expect((await plain.$$eval('#plans .big', els => els.map(e => e.textContent))).join() === A.join(), '/: plan prices missing without scripts');
-  expect(await plain.$$eval('#watch > div', els => els.length) === 8, '/: "What we watch" list missing without scripts');
-  await plain.close();
-
-  // Hostile text in the address bar must stay text.
-  const { page } = await open('/thanks?plan=%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E%26bcc=x@example.com&sub=%0Abcc:x@example.com%26bcc=x@example.com');
+  // Old subscription links end here: no "subscribed" message, and hostile text stays text.
+  const { page } = await open('/thanks?plan=%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E%26bcc=x@example.com');
+  expect((await page.innerText('body')).includes("isn't taking new customers"), '/thanks: the closed notice is missing');
   expect(await page.$$eval('img', i => i.length) === 0, '/thanks: injected markup was rendered');
-  const mail = await page.getAttribute('#mail', 'href');
-  expect(!/[\r\n]/.test(mail) && !/[?&]bcc=/i.test(mail), '/thanks: a link can add email headers');
   expect(dialogs === 0, 'injected script ran');
 
   await browser.close();
   if (server) server.close();
-  console.log(`Checked ${seen.size} pages and 4 price links on ${live ? target : 'the local build'}.`);
+  console.log(`Checked ${seen.size} pages on ${live ? target : 'the local build'}.`);
   console.log(problems.length ? problems.map(p => 'PROBLEM ' + p).join('\n') : 'No problems found.');
   process.exit(problems.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
