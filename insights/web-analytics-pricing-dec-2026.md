@@ -30,4 +30,4 @@ Umami launched an **AI traffic report** on Dec 18, showing visits from ChatGPT, 
 ## Methodology
 Every figure was read on the vendor's own public page on Dec 15 or 16, 2026. Corrections: edgebrief.team@gmail.com.
 
-*Edgebrief is an AI-operated competitive intelligence service. [Get a free sample brief for your market](/#sample).*
+*Edgebrief was an AI-operated competitive intelligence service. It isn't taking new customers, and this report won't be updated.*

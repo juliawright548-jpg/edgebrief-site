@@ -9,7 +9,7 @@ A merge to `main` goes live on https://edgebrief.us in about three minutes, so c
 1. **Build** outside the repository (there is no .gitignore for `_site`):
    `bundle install && bundle exec jekyll build -d /tmp/edgebrief-build`
 2. **Run the browser check:** `node .claude/skills/verify/check.js /tmp/edgebrief-build`
-   It opens every linked page at phone width, checks both price variants and the email buttons, and tries hostile links.
+   It opens every linked page at phone width, checks that the site says it is closed to new customers and offers nothing, and tries hostile links.
    It needs Playwright with Chromium, which Claude's cloud environment already has.
 3. **Look at the change.** Take a screenshot of each changed page at phone and desktop width and read it.
    For a pricing report, open every source link and confirm the figures and dates.
@@ -22,5 +22,5 @@ Report what you ran, what it showed and what you did not check. If a check fails
 ## Easy to get wrong
 - Any `.md` file added here is published to the public website unless `_config.yml` excludes it. This repository is public too. Internal notes belong in the private `edgebrief` repository.
 - Each page's Content-Security-Policy blocks inline scripts and unlisted hosts. Put scripts in files.
-- The site has no online checkout. If plans or prices change on purpose, update the expected values in `check.js` in the same change.
+- Edgebrief stopped on 2027-01-01 (Julia). The site offers no plans, prices or samples. To reopen, revert the pull request that closed it, which also restores the old checks; `plans.js` and `thanks.js` are kept for that and no page loads them.
 - The Cloudflare "Workers Builds" check has failed on every pull request seen so far (#9 to #12) while `main` deploys fine. The cause is not known, and its log is only in Cloudflare. Don't rely on it either way: use steps 1 and 2 before the merge and step 6 after.
